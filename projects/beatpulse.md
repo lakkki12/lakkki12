@@ -1,70 +1,107 @@
-# BeatPulse — AI-assisted workforce management platform
+# BeatPulse — Workforce Management Platform
 
-**Product design · System architecture · Full-stack development · AI-assisted engineering**
+**Paid client project · Business workflow automation · System architecture · AI-assisted engineering**
 
-BeatPulse is an attendance, payroll, and field-work management platform built for the day-to-day operations of a real business. It provides a responsive website for administrative work and a native Android application for field employees. Both clients share one authenticated backend and a PostgreSQL database.
+**Status:** Deployed and used in a real business. Production source code, dashboard access and business data remain private.
 
-**Status:** Deployed and used in a real business. This page is a public, high-level project explanation; the production source repository and business data remain private.
+## Business context
 
-## My role and how I used AI
+BeatPulse was designed for the day-to-day operations of a distribution business. Its purpose is to centralize employee attendance, shifts, payroll, leave, shop assignments and field visits in one system, with different workflows for administrators, accountants and field employees.
 
-I conceived the product, designed the architecture, defined the workflows and requirements, and made the key technical decisions. I used **OpenAI Codex** as an AI coding assistant to generate implementation code and accelerate delivery rather than writing all code manually. The objective was to ship a working business application faster while keeping the product and architecture decisions under my direction.
+The solution provides a responsive administrative website and native Android application backed by a shared authenticated API and PostgreSQL database.
 
-AI-assisted implementation is distinct from embedding an LLM inside the product: BeatPulse is a workforce management application, **not** an LLM-powered application.
+## Requirements and design constraints
 
-## What it does
+- Support attendance, shift rules, payroll and approval workflows.
+- Provide visibility into assigned shops and field visits.
+- Enforce permissions for different user roles and record ownership.
+- Support selected field tasks under intermittent connectivity.
+- Protect employee information, location records and private evidence.
+- Keep operational decisions consistent across web and Android clients.
 
-- **Attendance and shifts:** Employee punch-in/out, shift rules, corrections, automated shift closure, and geofence-related checks.
-- **Payroll and leave:** Salary and incentive calculations, reviewed settlements, leave requests, and holiday policies.
-- **Field operations:** Shop assignments, recurring work schedules, visits, GPS-based verification, and photo-based review when needed.
-- **Role-based workspaces:** Views and permissions for administrators, accountants, and field employees.
-- **Live updates:** Clients receive private change notifications and reload authorized data through the API.
-- **Offline support:** Supported field tasks can be stored in encrypted local queues and reconciled later; attendance requires an online server decision.
-- **Reporting and audit:** Exports, operational history, and review trails.
+## My role and AI-assisted implementation
+
+I conceived the product, defined business requirements and workflows, directed the architecture and made key technical decisions. OpenAI Codex generated the implementation code under my direction, rather than me writing the code manually.
+
+The project demonstrates my experience with AI-assisted software delivery and translating business requirements into an application. BeatPulse itself does not embed an LLM or provide generative AI features.
+
+## Operational workflows
+
+| Workflow              | Capabilities                                                                                    |
+| --------------------- | ----------------------------------------------------------------------------------------------- |
+| Attendance and shifts | Punch-in/out, shift rules, corrections, automated shift closure, geofence-related checks        |
+| Payroll and leave     | Salary and incentive calculations, reviewed settlements, leave requests, holiday policies       |
+| Field operations      | Shop assignments, recurring schedules, visits, GPS verification, photo-based review when needed |
+| Role-based workspaces | Administrator, accountant and field employee views and permissions                              |
+| Live updates          | Private change notifications followed by authorized API reloads                                 |
+| Offline support       | Encrypted local queues for supported field tasks; attendance requires an online server decision |
+| Reporting and audit   | Exports, operational history and review trails                                                  |
+
+## System architecture
+
+<img src="../assets/architecture-beatpulse.svg" alt="BeatPulse architecture" width="760" />
+
+
+
+BeatPulse uses a **serverless modular monolith**, not independently deployed microservices.
+
+1. Web and Android clients communicate with a shared Node.js HTTPS/JSON API deployed on Vercel.
+2. The API checks identity, permissions and business rules before performing authorized operations.
+3. Domain modules coordinate transactional work in Supabase PostgreSQL, including SQL functions for sensitive multi-record operations.
+4. Supabase Auth handles identity, private Storage holds authorized files and private Realtime channels signal changes without broadcasting sensitive records.
+5. Scheduled jobs handle recurring maintenance. Supported offline operations are queued locally and reconciled against server decisions.
+
+## Engineering decisions and trade-offs
+
+| Decision                           | Rationale                                                                   |
+| ---------------------------------- | --------------------------------------------------------------------------- |
+| Shared backend                     | Consistent business rules across both clients                               |
+| PostgreSQL as source of truth      | Authoritative records and transactional decisions                           |
+| Serverless modular monolith        | Modular code without independently deployed services                        |
+| Native Android with Java and Views | Native client implementation suited to the target device constraints        |
+| Private change notifications       | Clients reload authorized records instead of broadcasting sensitive data    |
+| Server-authoritative attendance    | Offline work does not automatically become an accepted business transaction |
+| Backend/database permission checks | Access control is not dependent on hiding UI elements                       |
 
 ## Technology stack
 
-| Layer | Technology |
-| --- | --- |
-| Native Android app | Java 17, Android Views, AndroidX, Material Components |
-| Android networking and device tasks | OkHttp, WorkManager, Google Fused Location Provider |
-| Web application | HTML, CSS, vanilla JavaScript ES modules, service worker, IndexedDB |
-| Maps | Leaflet, OpenStreetMap |
-| Backend | Node.js, HTTPS/JSON APIs, Vercel Functions |
-| Production database | Supabase PostgreSQL, SQL / PLpgSQL functions, PostgREST RPC |
-| Identity, files, live updates | Supabase Auth, private Storage, Realtime |
-| Scheduling | PostgreSQL `pg_cron`, Vercel scheduled maintenance |
-| Local development | Node.js, SQLite |
-| Quality and testing | Node test runner, JUnit, Robolectric, PGlite, ESLint, Gradle |
+| Layer                               | Technology                                                          |
+| ----------------------------------- | ------------------------------------------------------------------- |
+| Native Android                      | Java 17, Android Views, AndroidX, Material Components               |
+| Android networking and device tasks | OkHttp, WorkManager, Google Fused Location Provider                 |
+| Web                                 | HTML, CSS, vanilla JavaScript ES modules, service worker, IndexedDB |
+| Maps                                | Leaflet, OpenStreetMap                                              |
+| Backend                             | Node.js, HTTPS/JSON APIs, Vercel Functions                          |
+| Production database                 | Supabase PostgreSQL, SQL/PLpgSQL, PostgREST RPC                     |
+| Identity, files and live updates    | Supabase Auth, private Storage, Realtime                            |
+| Scheduling                          | PostgreSQL pg_cron, Vercel scheduled maintenance                    |
+| Local development                   | Node.js, SQLite                                                     |
+| Quality and testing                 | Node test runner, JUnit, Robolectric, PGlite, ESLint, Gradle        |
 
-## Architecture at a glance
+## Security and operational reliability
 
-![BeatPulse architecture: web and Android clients, Vercel API, domain modules, and PostgreSQL](../assets/architecture-beatpulse.svg)
+The documented architecture includes role- and ownership-aware access checks at the backend/database boundary, authenticated APIs, private evidence storage, transactional database operations, encrypted local queues and server-side reconciliation. Auditing and guarded business transitions are important design constraints.
 
-The system is a **serverless modular monolith**, not a fleet of separately deployed microservices:
+These are documented system capabilities, not an independent security audit or certification.
 
-1. The responsive website and native Android application communicate with a shared Node.js HTTPS API deployed on Vercel.
-2. The API checks identity, permissions, and business rules before performing authorized operations.
-3. Domain modules coordinate transactional work in Supabase PostgreSQL, including SQL functions for sensitive multi-record operations.
-4. Supabase Auth handles identity, private Storage holds authorized files, and private Realtime channels signal changes without broadcasting sensitive records.
-5. Scheduled jobs handle recurring database maintenance. Local encrypted queues support selected offline work; sync is reconciled against server decisions.
+## Deployment and operational delivery
 
-### Why this design?
+The web and Android clients share a deployed Vercel API and Supabase production database. Compatible backend improvements can be deployed independently of Android APK releases. The project includes architecture, deployment and handoff documentation and automated validation checks.
 
-- **One source of truth:** PostgreSQL owns authoritative business records and transactional decisions across both clients.
-- **Consistent permissions:** Role- and ownership-aware checks are enforced at the backend/database boundary, not only in the UI.
-- **Practical offline behavior:** Queued work is not treated as accepted until the server confirms it.
-- **Modular delivery:** Compatible backend changes can be deployed independently of Android APK releases.
-- **Operational safety:** Private evidence, encrypted local state, auditing, and guarded business transitions are important design constraints.
+## Testing and validation
 
-## Testing and engineering considerations
+The project uses automated backend, web, database and Android checks alongside release validation. Device-specific behavior, including GPS accuracy, network reliability and background restrictions, also requires physical-device testing.
 
-The project uses automated backend, web, database, and Android checks, alongside release validation. Device-specific behaviors—such as GPS accuracy, background restrictions, and network reliability—also require testing on physical phones.
+A key engineering lesson is the importance of consistent behavior across two clients, intermittent connectivity and business-critical state changes when using AI-assisted implementation.
 
-A key lesson was designing reliable behavior across two clients, intermittent connectivity, and business-critical state changes while using AI-assisted implementation responsibly.
+## Business value
+
+The platform consolidates attendance, payroll, leave, approvals and field-work records in one application, providing administrative visibility and supporting GPS-based field-work verification. It is deployed and used in a real business.
+
+No quantitative time-saving, cost-reduction or adoption claims are made here because verified measurements have not been supplied.
 
 ## Availability and privacy
 
-This page intentionally explains the project without linking to the private source repository, production dashboard, or Android installer. It does not include credentials, customer records, employee data, private GPS records, or internal operational documents.
+This public case study intentionally excludes the private source repository, production dashboard, Android installer, credentials, employee data, GPS records and internal operational documents.
 
 [← Back to GitHub profile](../README.md)
