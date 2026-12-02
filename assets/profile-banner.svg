@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
   <title id="title">Lakshya Agarwal — Midnight Minimal GitHub Banner</title>
-  <desc id="desc">Minimal midnight navy banner featuring Lakshya Agarwal, software engineering and applied AI research, with a delicate cyan grid and technical motif.</desc>
+  <desc id="desc">Minimal midnight navy banner featuring Lakshya Agarwal, full-stack engineering, applied AI and systems architecture, with a delicate cyan grid and technical motif.</desc>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#080f1e"/>
@@ -29,7 +29,7 @@
     <text x="155" y="74" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="3.2" fill="#75d8df">SOFTWARE ENGINEERING  /  RESEARCH</text>
     <text x="102" y="158" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="60" font-weight="700" letter-spacing="-1.8" fill="#F5F8FC">Lakshya Agarwal</text>
     <path d="M104 180H557" stroke="#83abc2" stroke-width="1" stroke-opacity=".34"/>
-    <text x="103" y="215" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#CBD8E8">C++ &amp; CUDA  <tspan fill="#4FBBC8">·</tspan>  Full-Stack Development  <tspan fill="#4FBBC8">·</tspan>  Applied AI</text>
+    <text x="103" y="215" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#CBD8E8">Full-Stack Engineering  <tspan fill="#4FBBC8">·</tspan>  Applied AI  <tspan fill="#4FBBC8">·</tspan>  Systems Architecture</text>
     <text x="104" y="259" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" letter-spacing="0.55" fill="#88A2BC">BUILD WITH PURPOSE. MEASURE WITH RIGOR.</text>
     <circle cx="1148" cy="40" r="3" fill="#65E4D8" opacity=".7"/>
     <path d="M1134 40H1096M1148 54V83" stroke="#65E4D8" stroke-opacity=".3"/>
